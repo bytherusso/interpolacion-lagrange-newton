@@ -1,0 +1,169 @@
+/* ====== ESTILOS GENERALES ====== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f3f4f7;
+  color: #222;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+/* ====== TITULOS ====== */
+h1 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  border-left: 5px solid #4a76ff;
+  padding-left: 10px;
+}
+
+h3 {
+  font-size: 19px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* ====== TARJETAS (CARDS) ====== */
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  margin-bottom: 25px;
+}
+
+/* ====== TEXTAREA ====== */
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  resize: vertical;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+
+/* ====== INPUTS ====== */
+input[type="number"] {
+  padding: 8px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #bfbfbf;
+  background: #ffffff;
+}
+
+/* ====== BOTONES ====== */
+button {
+  padding: 10px 18px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #4a76ff;
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1f4fff;
+}
+
+button.secondary {
+  background: #e0e0e0;
+  color: #222;
+}
+
+button.secondary:hover {
+  background: #d1d1d1;
+}
+
+/* ====== FILAS / DISTRIBUCIÓN ====== */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ====== DOS COLUMNAS ====== */
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* ====== FORMULAS (MathJax) ====== */
+.formula {
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  overflow-x: auto;
+}
+
+/* ====== PROCEDIMIENTO / TABLAS ====== */
+.procedure {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  font-family: "Consolas", monospace;
+  font-size: 14px;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+/* ====== TEXTO SUAVE ====== */
+.muted {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  padding: 10px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 780px) {
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

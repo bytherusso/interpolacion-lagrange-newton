@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Interpolación — Lagrange y Newton (mejorado)</title>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- math.js (para evaluar expresiones y cálculos numéricos) -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@11.8.0/lib/browser/math.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Interpolación Polinómica — Lagrange y Newton</h1>
+
+    <section class="card">
+      <h2>Datos</h2>
+
+      <label for="dataPoints">Ingresa puntos (una línea por punto, formato: x,y):</label>
+      <textarea id="dataPoints" rows="6" placeholder="Ejemplo:
+0, 1.1
+1, 1.5
+2, 2.4
+3, 2
+4, 3
+5, 1"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="xEval">Evaluar en x =</label>
+          <input id="xEval" type="number" step="any" value="4.6">
+        </div>
+
+        <div>
+          <label for="userFunction">Función (opcional, JS/mathjs):</label>
+          <input id="userFunction" type="text" placeholder="ej: sin(x) o (x^3 - 2*x + 1)" />
+        </div>
+
+        <div>
+          <label for="userM">M (opcional, deja vacío para estimar si hay función)</label>
+          <input id="userM" type="number" step="any" placeholder="Ej: 1" />
+        </div>
+
+        <div class="actions">
+          <button id="btnCalc">Calcular</button>
+          <button id="btnClear" class="secondary">Limpiar</button>
+        </div>
+      </div>
+
+      <p class="muted">Formato: cada línea = <code>x,y</code>. Separador coma o espacio.</p>
+    </section>
+
+    <section class="card results">
+      <h2>Resultados</h2>
+
+      <div class="two-cols">
+
+        <div>
+          <h3>Lagrange</h3>
+          <div id="lagrangeMath" class="formula"></div>
+          <p><strong>Valor:</strong> <span id="lagrangeResult">—</span></p>
+        </div>
+
+        <div>
+          <h3>Newton (Diferencias divididas)</h3>
+          <div id="newtonMath" class="formula"></div>
+          <p><strong>Valor:</strong> <span id="newtonResult">—</span></p>
+        </div>
+
+      </div>
+
+      <div id="procedureDetails" class="procedure"></div>
+
+      <div style="margin-top:16px;">
+        <h3>Errores y cota</h3>
+        <p><strong>M usado:</strong> <span id="Mused">—</span></p>
+        <p><strong>Cota teórica |R(x)| ≤</strong> <span id="cotaResult">—</span></p>
+        <p><strong>Error real (si se ingresó función):</strong> <span id="realError">—</span></p>
+      </div>
+
+      <div style="margin-top:18px;">
+        <h3>Gráfica</h3>
+        <canvas id="interpolationChart" height="240"></canvas>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <small>Proyecto para resolver ejercicios de interpolación (Lagrange & Newton). Abre con Live Server.</small>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
